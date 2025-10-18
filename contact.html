@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - ADYPU</title>
+<link rel="stylesheet" href="contact.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+    /* Add your existing CSS styles here */
+
+    /* Submitted message styles */
+    #submittedMessage {
+        display: none;
+        position: fixed;
+        top: -50px;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        background-color: #4caf50;
+        color: #fff;
+        text-align: center;
+        font-size: 18px;
+        z-index: 1000;
+        transition: top 0.5s ease-in-out;
+    }
+
+    #submittedMessage.show {
+        top: 0;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-logo">
+                <img src="images/logo.png" alt="College Logo">
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-details">
+                <h3>Get in Touch</h3>
+                <p><strong>Address:</strong> ADYPU Campus, Pune</p>
+                <p><strong>Phone:</strong> +91 12345 67890</p>
+                <p><strong>Email:</strong> contact@adypu.edu.in</p>
+            </div>
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm" action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" placeholder="Enter subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+                    </div>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        </div>
+        <div class="map">
+            <h3>Find Us Here</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d60494.649093655935!2d73.911148!3d18.622867!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c71e08905091%3A0x51ca0d931361c1bc!2sAjeenkya%20DY%20Patil%20University!5e0!3m2!1sen!2sus!4v1719763378705!5m2!1sen!2sus" width="60%" height="250" style="border: 1px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+    <div id="submittedMessage">Thank you for your message. We will get back to you soon.</div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-sections">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We are a world-class university that prepares students for the global market, with an emphasis on fostering growth through a spirit of innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: info@adypu.edu.in</li>
+                        <li>Phone: +91-8956487911</li>
+                        <li>Address:Ajeenkya DY Patil University
+                            <br>
+                            D Y Patil Knowledge City,<br>
+                            Charholi Bk. Via Lohegaon,<br>
+                            Pune - 412105
+                            Maharashtra (India)</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="admission.html">Admissions</a></li>
+                        <li><a href="program.html">Programs</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/adypuniversity/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/i/flow/login?redirect_after_login=%2Fadypuniversity" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/c/AjeenkyaDYPatilUniversity" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://in.linkedin.com/school/ajeenkya-dy-patil-university/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ADYP University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from submitting the traditional way
+            var submittedMessage = document.getElementById('submittedMessage');
+            submittedMessage.classList.add('show');
+            submittedMessage.style.display = 'block';
+            setTimeout(function() {
+                submittedMessage.classList.remove('show');
+                setTimeout(function() {
+                    submittedMessage.style.display = 'none';
+                }, 500); // Match this timeout with the transition duration
+            }, 3000); // Display for 3 seconds
+        });
+    </script>
+</body>
+</html>
